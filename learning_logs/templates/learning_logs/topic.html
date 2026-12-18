@@ -1,0 +1,17 @@
+{% extends "learning_logs/base.html" %}
+{% block content %}
+<a href="{% url 'learning_logs:topics' %}">← Все темы</a>
+<header>
+  <h1>{{ topic }}</h1>
+  <a class="btn" href="{% url 'learning_logs:new_entry' topic.id %}">+ Новая запись</a>
+</header>
+{% for entry in entries %}
+  <article>
+    <time>{{ entry.date_added|date:"d.m.Y · H:i" }}</time>
+    {{ entry.text|linebreaks }}
+    <a href="{% url 'learning_logs:edit_entry' entry.id %}">Редактировать</a>
+  </article>
+{% empty %}
+  <p>В этой теме пока нет записей.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "learning_logs/base.html" %}
+{% block content %}
+<header>
+  <h1>Мои темы</h1>
+  <a class="btn" href="{% url 'learning_logs:new_topic' %}">+ Новая тема</a>
+</header>
+<div class="topics">
+  {% for topic in topics %}
+    <a href="{% url 'learning_logs:topic' topic.id %}">
+      <strong>{{ topic.text }}</strong>
+      <time>{{ topic.date_added|date:"d.m.Y" }}</time>
+    </a>
+  {% empty %}
+    <p>Пока нет тем. Добавьте первую, чтобы начать вести записи.</p>
+  {% endfor %}
+</div>
+{% endblock %}
